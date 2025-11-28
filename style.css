@@ -1,0 +1,119 @@
+/* ========================== BASE (MOBILE-FIRST) ========================== */
+:root{
+  --gap: 10px;
+  --bg: #ffffff;
+  --text: #111111;
+  --card-bg: #f7f7f7;
+  --card-border: #e0e0e0;
+  --card-text: #111111;
+  --accent: #0077cc;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  line-height:1.5;
+}
+html{scroll-behavior:auto}
+main{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--gap);
+  padding:16px;
+}
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  padding:14px;
+  border-radius:8px;
+  display:grid;
+  gap:8px;
+}
+.card img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid var(--card-border);
+}
+.card h2{
+  margin:0;
+  font-size:1.1rem;
+}
+.card p{
+  margin:0;
+  font-size:0.95rem;
+  color:var(--card-text);
+}
+:focus{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* ========================== TABLET ≥772px ========================== */
+@media (min-width:772px){
+  main{
+    grid-template-columns:1fr 1fr;
+  }
+  .card img{
+    height:260px;
+    border-radius:50%;
+  }
+  main .card:last-child{
+    grid-column:1 / -1;
+  }
+}
+
+/* ========================== LARGE SCREEN ≥992px ========================== */
+@media (min-width:992px){
+  main{
+    grid-template-columns:repeat(3,1fr);
+    gap:calc(var(--gap) * 1.5);
+  }
+  .card img{
+    border-radius:0;
+    height:220px;
+  }
+  main .card:nth-child(3n){
+    grid-column:span 2;
+  }
+}
+
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion:reduce){
+  *{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ======================= DARK MODE ======================= */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212;
+    --text:#f1f1f1;
+    --card-bg:#1e1e1e;
+    --card-border:#000000;
+    --card-text:#ffea8a;
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+  }
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+  }
+  .card h2, .card p{
+    color:var(--card-text);
+  }
+  .card img{
+    border:2px solid var(--card-border);
+  }
+}
